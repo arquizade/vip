@@ -1,116 +1,104 @@
 # VIP: Vault-Index-Priority
 
-A three-layer repository for AI agents and humans to manage project knowledge without wasting context.
+**What this folder is:** a small, beginner-friendly knowledge base for working with AI agents. It gives the agent one entry file and a short route to the right notes, so the agent does not need to read everything.
 
-VIP separates three jobs:
+**Who it helps:** beginners who are learning to work with AI coding agents and want a simple folder layout they can understand and maintain.
 
-1. **Direction (root CLAUDE.md, router/):** The routing rules and small status cards tell the AI agent where to look and what to do next.
-2. **Memory (vault/main/):** An Obsidian vault holds project entry points, session logs, and atomic notes.
-3. **Connections (vault/graphify-out/):** A knowledge graph shows how notes relate, so the agent loads only the relevant neighbors.
+**First step:** open this folder in Claude Code (or another tool that reads `CLAUDE.md`). If you use a chat app, paste `CLAUDE.md` at the start of the conversation. Then follow **Quick start** below.
 
-Result: an agent reads about 5 targeted pages per task instead of scanning thousands of files.
+## How it is organized
 
-The framework combines three methods:
+The template separates two jobs:
+
+1. **Direction (root `CLAUDE.md`, `router/`):** The entry file and small status cards tell the AI agent where to look and what to do next.
+2. **Memory (`vault/main/`):** An Obsidian vault holds project entry points, session logs, and short notes.
+
+The framework combines two methods:
 
 * **ICM (Interpretable Context Methodology):** The folder structure is the instruction set.
-* **PARA (Projects, Areas, Resources, Archive):** Organizes the vault by how active each item is.
-* **Graphify:** Builds a graph from your notes to surface links you did not write by hand.
+* **PARA (Projects, Areas, Resources, Archive):** Organizes the vault by how active each item is. This beginner version keeps only the folders a new user needs: projects, notes, and archive.
 
----
+### Why this structure
 
-## Why this structure
-
-Large knowledge bases hurt AI performance in three ways:
-
-* Scanning a full vault for each question dilutes reasoning.
-* Long contexts slow responses.
-* Token usage climbs fast, which limits how many sessions you can run.
-
-VIP fixes this with routing. The agent reads one global file, one status card, and one project README. Then it stops.
-
----
+A large knowledge base can make an AI agent slower and less accurate: reading unrelated files adds noise, and stale notes can compete with the current status. This template is designed to reduce that noise by routing the agent through a known reading order. It is a design goal, not a measured result. No token counts or page counts have been benchmarked in this repository.
 
 ## Quick start
 
 ### Requirements
 
 * [Claude Code](https://docs.claude.com/en/docs/claude-code) or another AI coding CLI that reads `CLAUDE.md`
+* A chat app where you can paste text, if you are not using a coding CLI
 * [Obsidian](https://obsidian.md) (optional, but recommended for the vault)
-* Python 3.9+ (only for the graph walker script)
-* Graphify or another graph builder (optional; see `vault/graphify-out/README.md`)
+
+No Python installation or graph tool is needed.
 
 ### Setup
 
 ```bash
 git clone https://github.com/arquizade/vip.git
 cd vip
-scripts/new-project.sh my-first-project
 ```
 
-The script copies `vault/main/01-projects/_template/` into `vault/main/01-projects/my-first-project/` and creates `router/projects/my-first-project-card.md`.
+Create a project from the template with a plain copy. Choose the version for your shell:
+
+```bash
+# macOS / Linux / Git Bash / WSL
+cp -r vault/main/01-projects/_template vault/main/01-projects/my-first-project
+cp router/_templates/project-card-template.md router/projects/my-first-project-card.md
+```
+
+```powershell
+# Windows PowerShell
+Copy-Item -Recurse vault/main/01-projects/_template vault/main/01-projects/my-first-project
+Copy-Item router/_templates/project-card-template.md router/projects/my-first-project-card.md
+```
 
 Then:
 
 1. Open the `vip/` folder in your AI tool. Claude Code reads the root `CLAUDE.md` automatically. `AGENTS.md` links to the same file.
 2. Open `vault/main/` as a vault in Obsidian.
-3. Fill in the project README and the card. Replace every remaining `{{PLACEHOLDER}}`.
-4. Start a session. Ask the agent for the project status. It should open only the card, then the project README.
+3. Fill in the new project README and card. Replace every remaining `{{PLACEHOLDER}}`.
+4. Start a session. Ask the agent for the project status. It should open only the card, then the project README, then the newest session log.
 5. At the end of the session, ask the agent to write a session log using the template.
 
----
+A filled-in project is included at `vault/main/01-projects/example-project/` if you want to see the finished shape first.
+
+### Windows note
+
+The PowerShell copy commands above work without extra tools. If you run any bash script or bash command from this repository on Windows, use **WSL** or **Git Bash**.
 
 ## Folder map
 
 ```text
 vip/
-├── CLAUDE.md                     Routing rules for the agent (entry point)
-├── AGENTS.md                     Link to CLAUDE.md for other AI tools
+├── CLAUDE.md                     Entry file: reading order and folder map
+├── AGENTS.md                     Symlink to CLAUDE.md for other AI tools
 ├── README.md                     This file
+├── PROMPTS.md                    Sample requests to paste into an agent
+├── TESTING.md                    Step-by-step test checklist
 ├── LICENSE                       MIT license
 ├── .gitignore                    Files excluded from git
-├── scripts/
-│   └── new-project.sh            Creates a project from the template and its card
-│
-├── router/                       Layer 1: Status cards, templates, and standards
-│   ├── README.md                 Guide to the router layer
-│   ├── _meta/                    Card schema and formatting rules
+├── router/                       Direction: status cards and card templates
+│   ├── README.md                 Guide to the router folder
 │   ├── _templates/               Blank cards for new projects and clients
-│   ├── projects/                 One status card per project (under 300 tokens each)
-│   ├── clients/                  One status card per client
-│   └── references/               Shared standards the agent should follow
-│
-└── vault/                        Layers 2 and 3: Memory and connections
-    ├── README.md                 Guide to the vault and graph layers
-    ├── main/                     Layer 2: Obsidian vault (PARA structure)
-    │   ├── 00-inbox/             Raw captures waiting for processing
-    │   ├── 01-projects/          Active projects, one folder each
-    │   │   └── _template/        Starting point. Copy it, do not edit it.
-    │   ├── 02-areas/             Ongoing responsibilities
-    │   ├── 03-resources/         Atomic notes, one idea per note
-    │   ├── 04-archive/           Finished or inactive work
-    │   ├── 05-attachments/       Images, PDFs, and media
-    │   ├── 06-metadata/          Templates and vault standards
-    │   └── .scripts/             Helper scripts such as graph_walker.py
-    └── graphify-out/             Layer 3: Generated graph files (do not edit by hand)
+│   ├── projects/                 One status card per project
+│   └── clients/                  Optional one status card per client
+├── vault/                        Memory
+│   ├── README.md                 Guide to the vault
+│   └── main/                     Obsidian vault
+│       ├── README.md             Vault folder guide
+│       ├── 01-projects/          Active projects, one folder each
+│       │   ├── _template/        Starting point. Copy it, do not edit it.
+│       │   └── example-project/  Filled-in example
+│       ├── 02-notes/             Short notes, one idea per note
+│       ├── 03-archive/           Finished or inactive work
+│       └── _templates/           Session log and note templates
+└── _archive/                     Copies of files removed in this revision
 ```
-
-Each top-level folder has its own README with more detail.
-
----
 
 ## The "Single Source of Truth" rule
 
-Every fact lives in exactly one place. Duplicates drift apart, and the agent then reads conflicting information.
-
-| Data type | Single home | Never store here |
-| :--- | :--- | :--- |
-| Status and next step | `router/projects/` cards | Vault notes, graph files |
-| Purpose, architecture, and session logs | `vault/main/01-projects/<project>/` | Cards, router files |
-| Relationships between notes | `vault/graphify-out/graph.json` | Hand-written index notes |
-
-If a fact needs a second home, link to the first home instead of copying it.
-
----
+Every fact lives in exactly one place. For example, status and the next step live in `router/projects/<project>-card.md`, while the project story and decisions live in `vault/main/01-projects/<project>/`. If a fact needs a second home, link to the first home instead of copying it.
 
 ## Typical session flow
 
@@ -118,32 +106,31 @@ If a fact needs a second home, link to the first home instead of copying it.
 2. It opens `router/projects/<project>-card.md` and reads the `next` field.
 3. It follows the card's `Vault folder` path and reads that folder's `README.md`.
 4. It reads the newest session log in that folder.
-5. For related notes, it reads `vault/graphify-out/GRAPH_REPORT.md` and runs the graph walker against `graph.json` if needed.
-6. It works on the task.
-7. It writes a session log and updates the card's `next` and `updated` fields.
+5. It works on the task using only the files the task needs.
+6. It writes a session log and updates the card's `next` and `updated` fields.
 
----
+## Tool notes
 
-## Graph walker
+* **Claude Code** reads the root `CLAUDE.md` automatically when you open the folder. Other coding agents may read `AGENTS.md`, which links to the same file.
+* **Chat apps** (for example, ChatGPT or Claude in a browser) do not read files from your computer automatically. Paste the contents of `CLAUDE.md` at the start of a conversation, then ask your question.
 
-`vault/main/.scripts/graph_walker.py` takes a prompt, matches keywords to graph nodes, and walks one or two hops outward. It prints only the matching sub-graph.
+## Why this works
 
-```bash
-python3 vault/main/.scripts/graph_walker.py "webhook retry logic" --hops 2
-```
+This section describes the intended effect, not a measured benchmark.
 
-The script assumes a simple JSON layout (`nodes` with `id` and `label`, and `links` or `edges` with `source` and `target`). Check the script header and adjust the keys if your Graphify export differs.
+**Before:** A beginner asks, "What is the next step on the website project?" There is no routing file, so the agent searches the whole vault. It opens old projects, archived notes, templates, and unrelated files before finding the current status. Some of what it reads is stale, and the answer may mix old and new decisions.
 
----
+**After:** With this template, the agent reads `CLAUDE.md`, opens `router/projects/website-card.md`, reads the `next` field, then opens only `vault/main/01-projects/website/README.md` and the newest session log. It stops when it has what the task needs. Reading fewer unrelated files is the design goal; no token counts or page counts have been measured here.
+
+## Privacy warning
+
+Do not store client data, personal data, passwords, API keys, or other secrets in this template. The included `.gitignore` ignores real notes, project folders, session logs, cards, client files, and common secret files by default, but `.gitignore` is not a guarantee: check `git status` before you commit or push. Keep real work in a private copy or a private repository. If you intentionally want to version a project in a private repo, remove or adjust the matching `.gitignore` pattern.
 
 ## Adapting VIP to your work
 
-* Rename the numbered folders if your vault uses a different structure. Update the paths in the root `CLAUDE.md` to match.
 * Edit `vault/main/01-projects/_template/README.md` to change the sections every project gets.
 * Add a card for each project or client. Keep cards short.
-* Add standards to `router/references/` for anything the agent should follow every time.
-
----
+* Rename folders if your vault uses a different structure, and update `CLAUDE.md` and the READMEs to match.
 
 ## Credits
 
@@ -152,8 +139,6 @@ VIP builds on these projects and ideas:
 * PARA method: [heyitsnoah/claudesidian](https://github.com/heyitsnoah/claudesidian)
 * ICM folder structure: [RinDig/Interpretable-Context-Methodology](https://github.com/RinDig/Interpretable-Context-Methodology/tree/main)
 * "Single Source of Truth" concept, originally "One Home Per Fact": Kenneth, [BrewedOps](https://brewedops.com/about/)
-
----
 
 ## License
 

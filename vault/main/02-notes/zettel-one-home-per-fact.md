@@ -13,6 +13,6 @@ Duplicate facts drift apart. An AI agent that finds two versions of a status may
 Storage map:
 * Status and next step: router cards
 * Narrative and logs: vault project folders
-* Relationships: graph file
+* Relationships: links between notes
 
 If a fact needs a second home, link to the first one.
