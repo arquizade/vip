@@ -1,22 +1,48 @@
 # Obsidian local settings and cache
-vault/main/.obsidian/workspace*.json
-vault/main/.obsidian/cache
+vault/main/.obsidian/
 
-# Attachments can be large. Keep them out of git if you prefer.
-vault/main/05-attachments/*
-!vault/main/05-attachments/.gitkeep
+# Real project folders and session logs stay private.
+# The template and the example project remain tracked.
+vault/main/01-projects/*
+!vault/main/01-projects/.gitkeep
+!vault/main/01-projects/_template/
+!vault/main/01-projects/_template/**
+!vault/main/01-projects/example-project/
+!vault/main/01-projects/example-project/**
 
-# Generated graph files (rebuild with Graphify)
-vault/graphify-out/*
-!vault/graphify-out/README.md
-!vault/graphify-out/.gitkeep
+# Real notes stay private. Keep the shipped example zettel.
+vault/main/02-notes/*
+!vault/main/02-notes/.gitkeep
+!vault/main/02-notes/zettel-one-home-per-fact.md
+
+# Archive contents stay private.
+vault/main/03-archive/*
+!vault/main/03-archive/.gitkeep
+
+# Real session logs stay private, except the example log.
+vault/main/**/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]-session.md
+!vault/main/01-projects/example-project/2026-11-20-session.md
+
+# Real project and client cards stay private.
+router/projects/*
+!router/projects/.gitkeep
+!router/projects/example-project-card.md
+router/clients/*
+!router/clients/.gitkeep
+
+# Local backup copies of removed files (kept outside the working structure)
+_archive/
+
+# Secrets
+.env
+.env.*
+*.secret
+*.pem
+*.key
+**/secrets/
 
 # Python and OS files
 __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
-
-# Local secrets
-.env
-*.secret

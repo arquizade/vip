@@ -1,20 +1,18 @@
-# Router (Layer 1: Direction and Routing)
+# Router (Direction and Routing)
 
-This folder is what you open in your AI tool. It holds the instructions and the status cards that route the agent to the right notes.
+This folder holds the status cards that route the agent to the right notes. The entry file is the root `CLAUDE.md`.
 
 ## Contents
 
 | Path | Purpose |
 | :--- | :--- |
-| `CLAUDE.md` | Global router. The agent reads this first in every session. |
-| `_meta/` | Rules for card format, including the required fields. |
+| `../CLAUDE.md` | Entry file. The agent reads this first in every session. |
 | `_templates/` | Blank cards to copy when you start a new project or client. |
 | `projects/` | One card per active project. |
-| `clients/` | One card per client, if you do client work. |
-| `references/` | Standards the agent follows, such as coding style or writing voice. |
+| `clients/` | Optional one card per client. |
 
 ## Rules
 
-* Keep each card under 300 tokens. Cards point to information. They do not hold it.
+* Keep each card short. Cards point to information; they do not hold it.
 * Update `next` and `updated` after every session.
-* Put long standards in `references/`, not in `CLAUDE.md`.
+* The required card fields are shown in the templates in `_templates/`.

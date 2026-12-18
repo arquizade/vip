@@ -1,21 +1,22 @@
-# Obsidian Vault (PARA Structure)
+# Obsidian Vault
 
-PARA sorts notes by how actionable they are. Folder names use kebab-case with a number prefix so they sort in order.
+This beginner version keeps only the folders you need.
 
-| Folder | What goes here | Example |
-| :--- | :--- | :--- |
-| `00-inbox/` | Unsorted captures. Empty this folder regularly. | Voice memo transcript, web clip |
-| `01-projects/` | Work with an end point | `webhook-service/` |
-| `02-areas/` | Ongoing responsibilities with no end point | Client accounts, infrastructure |
-| `03-resources/` | Atomic notes. One idea per note. | `zettel-one-home-per-fact.md` |
-| `04-archive/` | Finished projects and inactive material | Completed `01-projects/` folders |
-| `05-attachments/` | Images, PDFs, and other binary files | Diagrams, screenshots |
-| `06-metadata/` | Templates and vault rules | `templates/` |
-| `.scripts/` | Helper scripts for the vault | `graph_walker.py` |
+| Folder | What goes here |
+| :--- | :--- |
+| `01-projects/` | Active work with an end point, one folder per project. |
+| `02-notes/` | Short notes with one idea per note. |
+| `03-archive/` | Finished or inactive work you want to keep but not read every day. |
+| `_templates/` | Templates for session logs and notes. |
 
 ## Project folders
 
-The `01-projects/_template/` folder is the starting point for every project. Do not work inside it. Copy it with `scripts/new-project.sh <name>` from the repository root.
+The `01-projects/_template/` folder is the starting point for every project. Do not work inside it. Copy it from the repository root:
+
+```bash
+cp -r vault/main/01-projects/_template vault/main/01-projects/my-first-project
+cp router/_templates/project-card-template.md router/projects/my-first-project-card.md
+```
 
 Each project folder contains:
 
@@ -24,7 +25,7 @@ Each project folder contains:
 
 ## Rules
 
-* Use the templates in `06-metadata/templates/` for session logs and atomic notes.
-* Keep one idea per note in `03-resources/`.
+* Use the templates in `_templates/` for session logs and notes.
+* Keep one idea per note in `02-notes/`.
 * Link related notes with wikilinks, such as `[[zettel-one-home-per-fact]]`.
-* When a project ends, move its folder to `04-archive/` and set the card's `status` to `done`.
+* When a project ends, move its folder to `03-archive/` and set the card's `status` to `done`.

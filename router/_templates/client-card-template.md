@@ -12,5 +12,5 @@ updated: {{YYYY-MM-DD}}
 | Source | Path |
 | --- | --- |
 | Repo | {{REPO_PATH_OR_LEAVE_EMPTY}} |
-| Vault folder | vault/main/02-areas/clients/{{CLIENT_SLUG}}/ |
+| Vault folder | vault/main/01-projects/{{CLIENT_SLUG}}/ |
 | Resources | {{OPTIONAL_LINKS}} |
